@@ -12,7 +12,7 @@ const cards = [...document.querySelectorAll('[data-story-card]')];
 if (transition && heroSection && heroTitle && heroTagline && mosaicSection && mosaicMotion && mosaicVideo && filmVideo && filmContent && cards.length === 4) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const desktopPointer = window.matchMedia('(min-width: 1025px) and (hover: hover) and (pointer: fine)');
-  let mosaicHovering = false;
+  let hovering = false;
   let frame = 0;
 
   const play = (video) => {
@@ -86,12 +86,13 @@ if (transition && heroSection && heroTitle && heroTagline && mosaicSection && mo
     if (reducedMotion.matches) {
       heroSection.inert = false;
       mosaicSection.inert = false;
+      mosaicSection.style.removeProperty('pointer-events');
       filmContent.inert = false;
       cards.forEach((card) => { card.inert = false; });
-      transition.style.removeProperty('--story-veil');
-      transition.style.removeProperty('--story-film-visible');
+      transition.style.removeProperty('--story-hero-opacity');
+      transition.style.removeProperty('--story-hero-y');
       transition.style.removeProperty('--story-mosaic-visible');
-      transition.style.removeProperty('--story-mosaic-pointer');
+      transition.style.removeProperty('--story-film-visible');
       transition.style.removeProperty('--story-film-shade');
       transition.style.removeProperty('--story-copy-opacity');
       transition.style.removeProperty('--story-copy-y');
@@ -102,35 +103,27 @@ if (transition && heroSection && heroTitle && heroTagline && mosaicSection && mo
 
     const bounds = transition.getBoundingClientRect();
     const scrollInScene = Math.max(0, -bounds.top / window.innerHeight);
-    // HERO → mosaico → bajada. El velo alcanza su máximo mientras cambia
-    // cada escena y se retira de forma continua, también al subir.
-    const mosaicReveal = smoothstep(0.15, 0.75, scrollInScene);
+    // La fotografía permanece bajo el HERO y el mosaico; el vídeo entra
+    // progresivamente por encima, sin un fotograma negro entre escenas.
+    const heroExit = smoothstep(0.15, 0.75, scrollInScene);
     const filmReveal = smoothstep(1.25, 1.88, scrollInScene);
-    const mosaicVisibility = mosaicReveal * (1 - filmReveal);
-    const firstVeil = 0.64 * smoothstep(0.08, 0.48, scrollInScene)
-      * (1 - smoothstep(0.48, 0.95, scrollInScene));
-    const secondVeil = 0.72 * smoothstep(1.18, 1.48, scrollInScene)
-      * (1 - smoothstep(1.48, 2.12, scrollInScene));
-    const darkness = Math.max(firstVeil, secondVeil);
-
-    transition.style.setProperty('--story-veil', darkness.toFixed(3));
+    const mosaicVisibility = heroExit * (1 - filmReveal);
+    transition.style.setProperty('--story-hero-opacity', (1 - heroExit).toFixed(3));
+    transition.style.setProperty('--story-hero-y', `${(-heroExit * 55).toFixed(1)}px`);
     transition.style.setProperty('--story-mosaic-visible', mosaicVisibility.toFixed(3));
-    transition.style.setProperty('--story-mosaic-pointer', mosaicVisibility > 0.95 ? 'auto' : 'none');
     transition.style.setProperty('--story-film-visible', filmReveal.toFixed(3));
-    heroSection.inert = mosaicReveal > 0.5;
-    mosaicSection.inert = mosaicVisibility < 0.95;
+    heroSection.inert = heroExit > 0.9;
+    mosaicSection.inert = mosaicVisibility < 0.9;
+    mosaicSection.style.pointerEvents = mosaicVisibility > 0.9 ? 'auto' : 'none';
 
-    const copyVisibility = smoothstep(2.16, 2.7, scrollInScene);
-    // La primera card entra con el vídeo todavía visible. Durante su avance,
-    // el texto sube como si la card lo empujara y desaparece al final.
+    const copyVisibility = smoothstep(2.05, 2.62, scrollInScene);
+    // La primera card entra sobre el vídeo y empuja el texto hacia arriba.
     const firstCardStart = 2.88;
     const cardDuration = 1.05;
     const cardInterval = 0.78;
     const copyTravel = smoothstep(2.85, 3.95, scrollInScene);
     const copyExit = 1 - smoothstep(3.46, 3.92, scrollInScene);
-    // La escena de la bajada entra ya oscurecida, cerca de la luminosidad
-    // del mosaico. Después conserva ese tono hasta que aparezca el texto.
-    const shade = 0.52 + 0.16 * smoothstep(2.15, 2.6, scrollInScene)
+    const shade = 0.52 + 0.16 * smoothstep(2, 2.58, scrollInScene)
       + 0.32 * smoothstep(2.87, 4.07, scrollInScene);
     transition.style.setProperty('--story-film-shade', shade.toFixed(3));
     transition.style.setProperty('--story-copy-opacity', (copyVisibility * copyExit).toFixed(3));
@@ -153,15 +146,14 @@ if (transition && heroSection && heroTitle && heroTagline && mosaicSection && mo
       card.inert = arrival < 0.98;
     });
 
-    const mosaicActive = mosaicVisibility > 0.1 && bounds.bottom > 0 && bounds.top < window.innerHeight;
-    if (mosaicActive && (!desktopPointer.matches || mosaicHovering)) play(mosaicVideo);
-    else mosaicVideo.pause();
+    if (mosaicVisibility > .1 && filmReveal < .95 && bounds.bottom > 0) {
+      if (!desktopPointer.matches || hovering) play(mosaicVideo);
+      else mosaicVideo.pause();
+    } else mosaicVideo.pause();
 
-    if (filmReveal > 0.02 && scrollInScene < 4.07 && bounds.bottom > 0 && bounds.top < window.innerHeight) {
-      play(filmVideo);
-    } else {
-      filmVideo.pause();
-    }
+    if (filmReveal > .02 && bounds.bottom > 0 && bounds.top < window.innerHeight) play(filmVideo);
+    else filmVideo.pause();
+
   };
 
   const scheduleTransition = () => {
@@ -169,28 +161,20 @@ if (transition && heroSection && heroTitle && heroTagline && mosaicSection && mo
   };
 
   mosaicMotion.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') {
-      mosaicHovering = true;
-      scheduleTransition();
-    }
+    if (event.pointerType === 'mouse') { hovering = true; scheduleTransition(); }
   });
   mosaicMotion.addEventListener('pointerleave', () => {
-    mosaicHovering = false;
+    hovering = false;
     mosaicVideo.pause();
   });
-
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      mosaicVideo.pause();
-      filmVideo.pause();
-    } else {
-      scheduleTransition();
-    }
+    if (document.hidden) { mosaicVideo.pause(); filmVideo.pause(); }
+    else scheduleTransition();
   });
+
   window.addEventListener('scroll', scheduleTransition, { passive: true });
   window.addEventListener('resize', scheduleTransition, { passive: true });
   reducedMotion.addEventListener('change', scheduleTransition);
-  desktopPointer.addEventListener('change', scheduleTransition);
 
   updateTransition();
   (document.fonts?.ready ?? Promise.resolve()).then(() => requestAnimationFrame(animateHeroTitle));

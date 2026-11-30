@@ -1,6 +1,7 @@
 const transition = document.querySelector('[data-story-transition]');
 const heroSection = document.querySelector('.oc-story-hero');
 const heroTitle = document.querySelector('[data-story-hero-title]');
+const heroTagline = document.querySelector('[data-story-hero-tagline]');
 const mosaicSection = document.querySelector('[data-story-mosaic]');
 const mosaicMotion = document.querySelector('[data-story-mosaic-motion]');
 const mosaicVideo = document.querySelector('[data-story-mosaic-video]');
@@ -8,7 +9,7 @@ const filmVideo = document.querySelector('[data-story-film-video]');
 const filmContent = document.querySelector('[data-story-film-content]');
 const cards = [...document.querySelectorAll('[data-story-card]')];
 
-if (transition && heroSection && heroTitle && mosaicSection && mosaicMotion && mosaicVideo && filmVideo && filmContent && cards.length === 4) {
+if (transition && heroSection && heroTitle && heroTagline && mosaicSection && mosaicMotion && mosaicVideo && filmVideo && filmContent && cards.length === 4) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const desktopPointer = window.matchMedia('(min-width: 1025px) and (hover: hover) and (pointer: fine)');
   let mosaicHovering = false;
@@ -21,17 +22,58 @@ if (transition && heroSection && heroTitle && mosaicSection && mosaicMotion && m
   };
 
   const animateHeroTitle = () => {
-    if (reducedMotion.matches || window.scrollY > 20 || !heroTitle.animate) return;
-    const rect = heroTitle.getBoundingClientRect();
-    const x = window.innerWidth / 2 - (rect.left + rect.width / 2);
-    const y = window.innerHeight / 2 - (rect.top + rect.height / 2);
-    const animation = heroTitle.animate([
-      { opacity: 0, transform: `translate3d(${x}px, ${y + 18}px, 0)`, offset: 0 },
-      { opacity: 1, transform: `translate3d(${x}px, ${y}px, 0)`, offset: .22 },
-      { opacity: 1, transform: `translate3d(${x}px, ${y}px, 0)`, offset: .48 },
-      { opacity: 1, transform: 'translate3d(0, 0, 0)', offset: 1 },
-    ], { duration: 2600, delay: 180, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' });
-    animation.finished.then(() => animation.cancel()).catch(() => {});
+    if (reducedMotion.matches || window.scrollY > 20 || !heroTitle.animate) {
+      heroTitle.classList.add('is-settled');
+      heroTagline.classList.add('is-visible');
+      return;
+    }
+
+    const words = [...heroTitle.querySelectorAll('span')];
+    if (words.length !== 2) {
+      heroTitle.classList.add('is-settled');
+      heroTagline.classList.add('is-visible');
+      return;
+    }
+
+    const [first, second] = words.map((word) => word.getBoundingClientRect());
+    const gap = parseFloat(getComputedStyle(heroTitle).fontSize) * .28;
+    const initialScale = Math.min(1, (window.innerWidth - 32) / (first.width + gap + second.width));
+    const initialLeft = (window.innerWidth - (first.width + gap + second.width) * initialScale) / 2;
+    const initialTop = (window.innerHeight - first.height * initialScale) / 2;
+    const taglineText = heroTagline.textContent.trim();
+    heroTagline.textContent = '';
+
+    const animations = words.map((word, index) => {
+      const rect = index === 0 ? first : second;
+      const x = initialLeft + (index === 0 ? 0 : (first.width + gap) * initialScale) - rect.left;
+      const y = initialTop - rect.top;
+      const atCenter = `translate3d(${x}px, ${y}px, 0) scale(${initialScale})`;
+      return word.animate([
+        { opacity: 0, transform: `translate3d(${x}px, ${y + 16}px, 0) scale(${initialScale})`, offset: 0 },
+        { opacity: 1, transform: atCenter, offset: .22 },
+        { opacity: 1, transform: atCenter, offset: .45 },
+        { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)', offset: 1 },
+      ], { duration: 2700, delay: 180, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' });
+    });
+
+    Promise.all(animations.map((animation) => animation.finished)).then(() => {
+      heroTitle.classList.add('is-settled');
+      animations.forEach((animation) => animation.cancel());
+      const characters = Array.from(taglineText);
+      let visible = 0;
+      heroTagline.classList.add('is-visible', 'is-typing');
+      const typeNext = () => {
+        visible += 1;
+        heroTagline.textContent = characters.slice(0, visible).join('');
+        if (visible < characters.length) setTimeout(typeNext, 55);
+        else heroTagline.classList.remove('is-typing');
+      };
+      setTimeout(typeNext, 220);
+    }).catch(() => {
+      heroTitle.classList.add('is-settled');
+      heroTagline.textContent = taglineText;
+      heroTagline.classList.add('is-visible');
+    });
   };
 
   const smoothstep = (from, to, value) => {

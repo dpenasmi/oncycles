@@ -16,6 +16,8 @@ const mosaicVideo = withBase('videos/sobre-on-cycles-hero.mp4');
 const mosaicPoster = withBase('images/sobre-on-cycles-hero.webp');
 const descentVideo = withBase('videos/sobre-on-cycles-bajada.mp4');
 const descentPoster = withBase('images/sobre-on-cycles-bajada.webp');
+const outroVideo = withBase('videos/sobre-on-cycles-final.mp4');
+const outroPoster = withBase('images/sobre-on-cycles-final.webp');
 ---
 
 <BaseLayout
@@ -25,20 +27,20 @@ const descentPoster = withBase('images/sobre-on-cycles-bajada.webp');
 >
   <div class="oc-story-transition" data-story-transition>
     <div class="oc-story-transition__stage">
+      <div class="oc-story-transition__background" aria-hidden="true">
+        <img src={heroBackground} alt="" fetchpriority="high" decoding="async" />
+      </div>
       <section class="oc-story-hero" id="inicio" aria-labelledby="story-title">
-        <div class="oc-story-hero__background" aria-hidden="true">
-          <img src={heroBackground} alt="" fetchpriority="high" decoding="async" />
-        </div>
         <div class="oc-story-hero__copy">
           <h1 id="story-title" class="oc-story-hero__title" data-story-hero-title>
             <span>SOBRE</span><span>ON CYCLES</span>
           </h1>
           <p class="oc-story-hero__tagline" data-story-hero-tagline>Tu taller de bicicletas en Barcelona</p>
         </div>
-        <a class="oc-story-hero__down" href="#mosaico" aria-label="Descubrir el mosaico On Cycles">↓</a>
+        <a class="oc-story-hero__down" href="#mosaico" aria-label="Conocer On Cycles">↓</a>
       </section>
 
-      <section class="oc-story-mosaic" aria-labelledby="story-mosaic-title" data-story-mosaic inert>
+      <section class="oc-story-mosaic" data-story-mosaic aria-labelledby="story-mosaic-title" inert>
         <div class="oc-story-mosaic__inner">
           <p class="oc-story-mosaic__overline">BARCELONA · DESDE 2006</p>
           <div class="oc-story-mosaic__grid">
@@ -47,7 +49,7 @@ const descentPoster = withBase('images/sobre-on-cycles-bajada.webp');
               <div class="oc-story-mosaic__tile"><Image src={workshop} alt="" widths={[400, 700]} sizes="25vw" loading="eager" /></div>
             </div>
             <div class="oc-story-mosaic__motion" data-story-mosaic-motion>
-              <video data-story-mosaic-video src={mosaicVideo} poster={mosaicPoster} muted loop playsinline preload="metadata" aria-label="Ciclista de descenso en un sendero de bosque"></video>
+              <video data-story-mosaic-video src={mosaicVideo} poster={mosaicPoster} muted loop playsinline preload="metadata" aria-label="Ciclista sobre una bicicleta de descenso en un sendero de bosque"></video>
             </div>
             <div class="oc-story-mosaic__side" aria-hidden="true">
               <div class="oc-story-mosaic__tile"><Image src={transmission} alt="" widths={[400, 700]} sizes="25vw" loading="eager" /></div>
@@ -62,7 +64,7 @@ const descentPoster = withBase('images/sobre-on-cycles-bajada.webp');
             <a class="button oc-story-mosaic__cta" href="#la-bajada">DESCUBRE NUESTRA HISTORIA <span aria-hidden="true">↗</span></a>
             <p class="oc-story-mosaic__signature">ATENCIÓN PERSONAL DE ALFREDO<br />DESDE 2006</p>
           </div>
-          <a class="oc-story-mosaic__down" href="#la-bajada" aria-label="Ver el vídeo de la bajada">↓</a>
+          <a class="oc-story-mosaic__down" href="#la-bajada" aria-label="Descubrir la siguiente escena">↓</a>
         </div>
       </section>
 
@@ -71,16 +73,7 @@ const descentPoster = withBase('images/sobre-on-cycles-bajada.webp');
         aria-labelledby="story-film-title"
       >
         <div class="oc-story-film__scene">
-          <video
-            data-story-film-video
-            src={descentVideo}
-            poster={descentPoster}
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            aria-label="Descenso en primera persona por una pendiente urbana"
-          ></video>
+          <video data-story-film-video src={descentVideo} poster={descentPoster} muted loop playsinline preload="metadata" aria-label="Descenso en primera persona por una pendiente urbana"></video>
           <div class="oc-story-film__shade" aria-hidden="true"></div>
         </div>
         <div class="oc-story-film__content" data-story-film-content inert>
@@ -91,7 +84,6 @@ const descentPoster = withBase('images/sobre-on-cycles-bajada.webp');
           </div>
         </div>
       </section>
-      <div class="oc-story-transition__veil" aria-hidden="true"></div>
       <div class="oc-story-cards" data-story-cards>
         <article class="oc-story-card" data-story-card inert aria-labelledby="story-card-1-title">
           <Image class="oc-story-card__image" src={workshop} alt="" widths={[900, 1400, 2000]} sizes="(max-width: 700px) 100vw, 80vw" loading="lazy" />
@@ -127,12 +119,29 @@ const descentPoster = withBase('images/sobre-on-cycles-bajada.webp');
         </article>
       </div>
     </div>
-    <span class="oc-story-transition__anchor oc-story-transition__anchor--mosaic" id="mosaico" aria-hidden="true"></span>
+    <span class="oc-story-transition__anchor" id="mosaico" aria-hidden="true"></span>
     <span class="oc-story-transition__anchor oc-story-transition__anchor--film" id="la-bajada" aria-hidden="true"></span>
   </div>
 
-  <section class="oc-story-closing" aria-label="Nuestra forma de trabajar">
-    <p>TÚ SABES LO QUE LLEVAS ENTRE LAS MANOS.<br /><span>ALFREDO TAMBIÉN.</span></p>
+  <section class="oc-story-closing" data-story-outro aria-labelledby="story-closing-title">
+    <div class="oc-story-closing__stage">
+      <div class="oc-story-closing__media" aria-hidden="true">
+        <video data-story-outro-video src={outroVideo} poster={outroPoster} muted loop playsinline preload="metadata"></video>
+      </div>
+      <p id="story-closing-title" class="oc-story-closing__title">TÚ SABES LO QUE LLEVAS ENTRE LAS MANOS.<br /><span>ALFREDO TAMBIÉN.</span></p>
+      <div class="oc-story-closing__manifesto" aria-label="La esencia de On Cycles">
+        <p class="oc-story-closing__chapter" data-story-chapter>
+          <span class="oc-story-closing__kicker">BARCELONA · DESDE 2006</span>
+          <span>Hay bicicletas que son mucho más que una forma de moverse.</span>
+        </p>
+        <p class="oc-story-closing__chapter" data-story-chapter>
+          <span>On Cycles es para quienes conocen su bici, disfrutan cada salida y saben que <em>cada detalle cuenta.</em></span>
+        </p>
+        <p class="oc-story-closing__chapter" data-story-chapter>
+          <span>Por eso Alfredo escucha, diagnostica y ajusta con oficio y atención personal. <em>Desde 2006.</em></span>
+        </p>
+      </div>
+    </div>
   </section>
 
   <ProximaSalida />
@@ -143,5 +152,75 @@ const descentPoster = withBase('images/sobre-on-cycles-bajada.webp');
   </Fragment>
   <Fragment slot="scripts">
     <script src="../scripts/sobre-on-cycles.js"></script>
+    <script is:inline>
+      (() => {
+        const section = document.querySelector('[data-story-outro]');
+        const video = section?.querySelector('[data-story-outro-video]');
+        const chapters = [...(section?.querySelectorAll('[data-story-chapter]') ?? [])];
+        if (!section || !video) return;
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const clamp = (value) => Math.max(0, Math.min(1, value));
+        const smooth = (start, end, value) => {
+          const t = clamp((value - start) / (end - start));
+          return t * t * (3 - 2 * t);
+        };
+        let frame = 0;
+        section.classList.add('is-animated');
+
+        const update = () => {
+          frame = 0;
+          if (reduceMotion.matches) return;
+          const rect = section.getBoundingClientRect();
+          const distance = Math.max(1, rect.height - window.innerHeight);
+          const progress = clamp(-rect.top / distance);
+          const fadeText = smooth(0.08, 0.19, progress);
+          section.style.setProperty('--outro-copy-opacity', String(1 - fadeText));
+          section.style.setProperty('--outro-copy-y', `${-48 * fadeText}px`);
+          section.style.setProperty('--outro-video-opacity', String(smooth(0.02, 0.27, progress)));
+          const exit = 1 - smooth(0.86, 0.96, progress);
+          chapters.forEach((chapter, index) => {
+            const start = 0.28 + index * 0.14;
+            const reveal = smooth(start, start + 0.12, progress);
+            chapter.style.opacity = String(reveal * exit);
+            chapter.style.filter = `blur(${(1 - reveal) * 12}px)`;
+            chapter.style.transform = `translate3d(0, ${(1 - reveal) * 28}px, 0)`;
+          });
+        };
+        const requestUpdate = () => {
+          if (!frame) frame = requestAnimationFrame(update);
+        };
+
+        const observer = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting && !reduceMotion.matches) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        }, { rootMargin: '100% 0px 100% 0px' });
+        observer.observe(section);
+
+        const motionChanged = () => {
+          if (reduceMotion.matches) {
+            video.pause();
+            section.style.removeProperty('--outro-copy-opacity');
+            section.style.removeProperty('--outro-copy-y');
+            section.style.removeProperty('--outro-video-opacity');
+            chapters.forEach((chapter) => {
+              chapter.style.removeProperty('opacity');
+              chapter.style.removeProperty('filter');
+              chapter.style.removeProperty('transform');
+            });
+          } else {
+            requestUpdate();
+            if (section.getBoundingClientRect().top < window.innerHeight) video.play().catch(() => {});
+          }
+        };
+        reduceMotion.addEventListener('change', motionChanged);
+        addEventListener('scroll', requestUpdate, { passive: true });
+        addEventListener('resize', requestUpdate, { passive: true });
+        requestUpdate();
+      })();
+    </script>
   </Fragment>
 </BaseLayout>
