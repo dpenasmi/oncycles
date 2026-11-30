@@ -11,8 +11,9 @@ import { email } from '../data/site.ts';
 import { withBase } from '../lib/paths.js';
 import '../styles/sobre-on-cycles.css';
 
-const heroVideo = withBase('videos/sobre-on-cycles-hero.mp4');
-const heroPoster = withBase('images/sobre-on-cycles-hero.webp');
+const heroBackground = withBase('images/sobre-on-cycles.webp');
+const mosaicVideo = withBase('videos/sobre-on-cycles-hero.mp4');
+const mosaicPoster = withBase('images/sobre-on-cycles-hero.webp');
 const descentVideo = withBase('videos/sobre-on-cycles-bajada.mp4');
 const descentPoster = withBase('images/sobre-on-cycles-bajada.webp');
 ---
@@ -25,55 +26,43 @@ const descentPoster = withBase('images/sobre-on-cycles-bajada.webp');
   <div class="oc-story-transition" data-story-transition>
     <div class="oc-story-transition__stage">
       <section class="oc-story-hero" id="inicio" aria-labelledby="story-title">
-        <div class="oc-story-hero__inner">
-          <p class="oc-story-hero__overline">BARCELONA · DESDE 2006</p>
-          <div class="oc-story-hero__mosaic">
-            <div class="oc-story-hero__side" aria-hidden="true">
-              <div class="oc-story-hero__tile"><Image src={fork} alt="" widths={[400, 700]} sizes="25vw" loading="eager" /></div>
-              <div class="oc-story-hero__tile"><Image src={workshop} alt="" widths={[400, 700]} sizes="25vw" loading="eager" /></div>
+        <div class="oc-story-hero__background" aria-hidden="true">
+          <img src={heroBackground} alt="" fetchpriority="high" decoding="async" />
+        </div>
+        <div class="oc-story-hero__copy">
+          <h1 id="story-title" class="oc-story-hero__title" data-story-hero-title>
+            <span>SOBRE</span><span>ON CYCLES</span>
+          </h1>
+          <p class="oc-story-hero__tagline" data-story-hero-tagline>Tu taller de bicicletas en Barcelona</p>
+        </div>
+        <a class="oc-story-hero__down" href="#mosaico" aria-label="Descubrir el mosaico On Cycles">↓</a>
+      </section>
+
+      <section class="oc-story-mosaic" aria-labelledby="story-mosaic-title" data-story-mosaic inert>
+        <div class="oc-story-mosaic__inner">
+          <p class="oc-story-mosaic__overline">BARCELONA · DESDE 2006</p>
+          <div class="oc-story-mosaic__grid">
+            <div class="oc-story-mosaic__side" aria-hidden="true">
+              <div class="oc-story-mosaic__tile"><Image src={fork} alt="" widths={[400, 700]} sizes="25vw" loading="eager" /></div>
+              <div class="oc-story-mosaic__tile"><Image src={workshop} alt="" widths={[400, 700]} sizes="25vw" loading="eager" /></div>
             </div>
-            <div class="oc-story-hero__motion" data-story-hero>
-              <video
-                data-story-hero-video
-                src={heroVideo}
-                poster={heroPoster}
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                aria-label="Ciclista sobre una bicicleta de descenso en un sendero de bosque"
-              ></video>
+            <div class="oc-story-mosaic__motion" data-story-mosaic-motion>
+              <video data-story-mosaic-video src={mosaicVideo} poster={mosaicPoster} muted loop playsinline preload="metadata" aria-label="Ciclista de descenso en un sendero de bosque"></video>
             </div>
-            <div class="oc-story-hero__side" aria-hidden="true">
-              <div class="oc-story-hero__tile"><Image src={transmission} alt="" widths={[400, 700]} sizes="25vw" loading="eager" /></div>
-              <div class="oc-story-hero__tile"><Image src={brakes} alt="" widths={[400, 700]} sizes="25vw" loading="eager" /></div>
+            <div class="oc-story-mosaic__side" aria-hidden="true">
+              <div class="oc-story-mosaic__tile"><Image src={transmission} alt="" widths={[400, 700]} sizes="25vw" loading="eager" /></div>
+              <div class="oc-story-mosaic__tile"><Image src={brakes} alt="" widths={[400, 700]} sizes="25vw" loading="eager" /></div>
             </div>
           </div>
-          <div class="oc-story-hero__bottom">
+          <div class="oc-story-mosaic__bottom">
             <div>
-              <p class="oc-story-hero__eyebrow">
-                <span aria-hidden="true">●</span> SOBRE ON CYCLES
-              </p>
-              <h1 id="story-title">
-                OFICIO QUE SE <span>NOTA.</span>
-              </h1>
+              <p class="oc-story-mosaic__eyebrow"><span aria-hidden="true">●</span> SOBRE ON CYCLES</p>
+              <h2 id="story-mosaic-title">OFICIO QUE SE <span>NOTA.</span></h2>
             </div>
-            <a class="button oc-story-hero__cta" href="#la-bajada">
-              DESCUBRE NUESTRA HISTORIA <span aria-hidden="true">↗</span>
-            </a>
-            <p class="oc-story-hero__signature">
-              ATENCIÓN PERSONAL DE ALFREDO
-              <br />
-              DESDE 2006
-            </p>
+            <a class="button oc-story-mosaic__cta" href="#la-bajada">DESCUBRE NUESTRA HISTORIA <span aria-hidden="true">↗</span></a>
+            <p class="oc-story-mosaic__signature">ATENCIÓN PERSONAL DE ALFREDO<br />DESDE 2006</p>
           </div>
-          <a
-            class="oc-story-hero__down"
-            href="#la-bajada"
-            aria-label="Descubrir la siguiente escena"
-          >
-            ↓
-          </a>
+          <a class="oc-story-mosaic__down" href="#la-bajada" aria-label="Ver el vídeo de la bajada">↓</a>
         </div>
       </section>
 
@@ -138,7 +127,8 @@ const descentPoster = withBase('images/sobre-on-cycles-bajada.webp');
         </article>
       </div>
     </div>
-    <span class="oc-story-transition__anchor" id="la-bajada" aria-hidden="true"></span>
+    <span class="oc-story-transition__anchor oc-story-transition__anchor--mosaic" id="mosaico" aria-hidden="true"></span>
+    <span class="oc-story-transition__anchor oc-story-transition__anchor--film" id="la-bajada" aria-hidden="true"></span>
   </div>
 
   <section class="oc-story-closing" aria-label="Nuestra forma de trabajar">
@@ -149,7 +139,7 @@ const descentPoster = withBase('images/sobre-on-cycles-bajada.webp');
   <FormularioReserva email={email} />
 
   <Fragment slot="head">
-    <link rel="preload" as="image" href={heroPoster} />
+    <link rel="preload" as="image" href={heroBackground} />
   </Fragment>
   <Fragment slot="scripts">
     <script src="../scripts/sobre-on-cycles.js"></script>
