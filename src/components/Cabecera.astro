@@ -10,8 +10,10 @@ interface Props {
 const { reservaHref = '#reserva' } = Astro.props;
 
 const servicesHref = `${base}reparacion-bicicletas-barcelona/`;
+const aboutHref = `${base}sobre-on-cycles/`;
 const path = Astro.url.pathname.replace(/\/+$/, '');
 const isHome = path === base.replace(/\/+$/, '');
+const isAbout = path === aboutHref.replace(/\/+$/, '');
 const isServices = [
   servicesHref,
   ...serviceCatalog.filter((service) => service.href).map((service) => `${base}${service.href}`),
@@ -45,6 +47,9 @@ const homeSection = (id: string) => (isHome ? `#${id}` : `${base}#${id}`);
         Servicios
       </a>
       <a href={homeSection('taller')}>El taller</a>
+      <a href={aboutHref} aria-current={isAbout ? 'page' : undefined}>
+        Sobre On Cycles
+      </a>
       <a href={homeSection('catalogo')}>Catálogo técnico</a>
     </nav>
     <a class="button header-cta" href={reservaHref}>

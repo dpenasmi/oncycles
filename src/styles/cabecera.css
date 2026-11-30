@@ -31,6 +31,45 @@
 .header.oc-site-header .menu-toggle[aria-expanded='true'] span:last-child {
   transform: translateY(-4px) rotate(-45deg);
 }
+@media (min-width: 701px) and (max-width: 950px) {
+  .header.oc-site-header .header-inner {
+    gap: 10px;
+    padding-inline: 24px;
+  }
+  .header.oc-site-header nav {
+    gap: 9px;
+    margin-right: 0;
+  }
+  .header.oc-site-header nav a {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .header.oc-site-header .header-cta {
+    gap: 10px;
+    padding-inline: 11px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 701px) and (max-width: 800px) {
+  .header.oc-site-header .header-inner {
+    padding-inline: 16px;
+  }
+  .header.oc-site-header .oncycles-brand__symbol {
+    width: 38px;
+    height: 38px;
+  }
+  .header.oc-site-header .oncycles-wordmark {
+    font-size: 21px;
+  }
+  .header.oc-site-header nav {
+    gap: 7px;
+  }
+  .header.oc-site-header nav a,
+  .header.oc-site-header .header-cta {
+    font-size: 9px;
+  }
+}
 @media (max-width: 700px) {
   .header.oc-site-header .header-inner {
     height: 74px;

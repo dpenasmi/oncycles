@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProximaSalida from '../components/ProximaSalida.astro';
+import FormularioReserva from '../components/FormularioReserva.astro';
+import { Image } from 'astro:assets';
+import fork from '../assets/images/horquillas-suspensiones.webp';
+import workshop from '../assets/images/taller-mecanica.webp';
+import transmission from '../assets/images/catalogo-transmision.webp';
+import brakes from '../assets/images/catalogo-frenos.webp';
+import { email } from '../data/site.ts';
+import { withBase } from '../lib/paths.js';
+import '../styles/sobre-on-cycles.css';
+
+const heroVideo = withBase('videos/sobre-on-cycles-hero.mp4');
+const heroPoster = withBase('images/sobre-on-cycles-hero.webp');
+const descentVideo = withBase('videos/sobre-on-cycles-bajada.mp4');
+const descentPoster = withBase('images/sobre-on-cycles-bajada.webp');
+---
+
+<BaseLayout
+  title="Sobre On Cycles | Taller de bicicletas en Barcelona"
+  description="Desde 2006, oficio, precisión y atención personal para cuidar cada detalle de tu bicicleta en Barcelona. Conoce On Cycles."
+  bodyClass="oc-story-page"
+>
+  <div class="oc-story-transition" data-story-transition>
+    <div class="oc-story-transition__stage">
+      <section class="oc-story-hero" id="inicio" aria-labelledby="story-title">
+        <div class="oc-story-hero__inner">
+          <p class="oc-story-hero__overline">BARCELONA · DESDE 2006</p>
+          <div class="oc-story-hero__mosaic">
+            <div class="oc-story-hero__side" aria-hidden="true">
+              <div class="oc-story-hero__tile"><Image src={fork} alt="" widths={[400, 700]} sizes="25vw" loading="eager" /></div>
+              <div class="oc-story-hero__tile"><Image src={workshop} alt="" widths={[400, 700]} sizes="25vw" loading="eager" /></div>
+            </div>
+            <div class="oc-story-hero__motion" data-story-hero>
+              <video
+                data-story-hero-video
+                src={heroVideo}
+                poster={heroPoster}
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="Ciclista sobre una bicicleta de descenso en un sendero de bosque"
+              ></video>
+            </div>
+            <div class="oc-story-hero__side" aria-hidden="true">
+              <div class="oc-story-hero__tile"><Image src={transmission} alt="" widths={[400, 700]} sizes="25vw" loading="eager" /></div>
+              <div class="oc-story-hero__tile"><Image src={brakes} alt="" widths={[400, 700]} sizes="25vw" loading="eager" /></div>
+            </div>
+          </div>
+          <div class="oc-story-hero__bottom">
+            <div>
+              <p class="oc-story-hero__eyebrow">
+                <span aria-hidden="true">●</span> SOBRE ON CYCLES
+              </p>
+              <h1 id="story-title">
+                OFICIO QUE SE <span>NOTA.</span>
+              </h1>
+            </div>
+            <a class="button oc-story-hero__cta" href="#la-bajada">
+              DESCUBRE NUESTRA HISTORIA <span aria-hidden="true">↗</span>
+            </a>
+            <p class="oc-story-hero__signature">
+              ATENCIÓN PERSONAL DE ALFREDO
+              <br />
+              DESDE 2006
+            </p>
+          </div>
+          <a
+            class="oc-story-hero__down"
+            href="#la-bajada"
+            aria-label="Descubrir la siguiente escena"
+          >
+            ↓
+          </a>
+        </div>
+      </section>
+
+      <section
+        class="oc-story-film"
+        aria-labelledby="story-film-title"
+      >
+        <div class="oc-story-film__scene">
+          <video
+            data-story-film-video
+            src={descentVideo}
+            poster={descentPoster}
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="Descenso en primera persona por una pendiente urbana"
+          ></video>
+          <div class="oc-story-film__shade" aria-hidden="true"></div>
+        </div>
+        <div class="oc-story-film__content" data-story-film-content inert>
+          <div class="oc-story-film__copy">
+            <h2 class="oc-story-film__eyebrow" id="story-film-title"><span aria-hidden="true">●</span> SOBRE ON CYCLES · OFICIO Y ESPECIALIZACIÓN</h2>
+            <p class="oc-story-film__headline">TU BICI NO ES UNA BICI MÁS.<br /><span>AQUÍ SE TRATA COMO TAL.</span></p>
+            <p class="oc-story-film__description">Cuando conoces cada componente de tu bici y notas la diferencia de un buen ajuste, buscas un taller que hable tu mismo idioma. En On Cycles, Alfredo combina experiencia, mecánica avanzada y atención personal para cuidar bicicletas en las que cada detalle importa.</p>
+          </div>
+        </div>
+      </section>
+      <div class="oc-story-transition__veil" aria-hidden="true"></div>
+      <div class="oc-story-cards" data-story-cards>
+        <article class="oc-story-card" data-story-card inert aria-labelledby="story-card-1-title">
+          <Image class="oc-story-card__image" src={workshop} alt="" widths={[900, 1400, 2000]} sizes="(max-width: 700px) 100vw, 80vw" loading="lazy" />
+          <div class="oc-story-card__body">
+            <span class="oc-story-card__number">01 · OFICIO</span>
+            <h2 id="story-card-1-title">MECÁNICA AVANZADA</h2>
+            <p>Diagnóstico, mantenimiento y ajustes con criterio técnico. Cada intervención responde a cómo funciona tu bici y a cómo la utilizas.</p>
+          </div>
+        </article>
+        <article class="oc-story-card" data-story-card inert aria-labelledby="story-card-2-title">
+          <Image class="oc-story-card__image" src={fork} alt="" widths={[900, 1400, 2000]} sizes="(max-width: 700px) 100vw, 80vw" loading="lazy" />
+          <div class="oc-story-card__body">
+            <span class="oc-story-card__number">02 · PRECISIÓN</span>
+            <h2 id="story-card-2-title">ESPECIALISTAS EN SUSPENSIONES</h2>
+            <p>Horquillas y amortiguadores revisados y ajustados para recuperar sensibilidad, control y confianza en cada terreno.</p>
+          </div>
+        </article>
+        <article class="oc-story-card" data-story-card inert aria-labelledby="story-card-3-title">
+          <Image class="oc-story-card__image" src={brakes} alt="" widths={[900, 1400, 2000]} sizes="(max-width: 700px) 100vw, 80vw" loading="lazy" />
+          <div class="oc-story-card__body">
+            <span class="oc-story-card__number">03 · CONOCIMIENTO</span>
+            <h2 id="story-card-3-title">FORMACIÓN CERTIFICADA</h2>
+            <p>Certificaciones en Öhlins y Bosch que respaldan el trabajo con componentes y sistemas de alta exigencia.</p>
+          </div>
+        </article>
+        <article class="oc-story-card" data-story-card inert aria-labelledby="story-card-4-title">
+          <Image class="oc-story-card__image" src={transmission} alt="" widths={[900, 1400, 2000]} sizes="(max-width: 700px) 100vw, 80vw" loading="lazy" />
+          <div class="oc-story-card__body">
+            <span class="oc-story-card__number">04 · ATENCIÓN PERSONAL</span>
+            <h2 id="story-card-4-title">CUIDADO DE BICIS DE GAMA ALTA</h2>
+            <p>Atención minuciosa para bicicletas que representan una inversión y, sobre todo, una pasión. Alfredo se ocupa personalmente de entender qué necesitas antes de intervenir.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <span class="oc-story-transition__anchor" id="la-bajada" aria-hidden="true"></span>
+  </div>
+
+  <section class="oc-story-closing" aria-label="Nuestra forma de trabajar">
+    <p>TÚ SABES LO QUE LLEVAS ENTRE LAS MANOS.<br /><span>ALFREDO TAMBIÉN.</span></p>
+  </section>
+
+  <ProximaSalida />
+  <FormularioReserva email={email} />
+
+  <Fragment slot="head">
+    <link rel="preload" as="image" href={heroPoster} />
+  </Fragment>
+  <Fragment slot="scripts">
+    <script src="../scripts/sobre-on-cycles.js"></script>
+  </Fragment>
+</BaseLayout>

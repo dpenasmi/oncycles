@@ -1,5 +1,6 @@
 ---
 import { siteImages } from '../data/images.ts';
+import { withBase } from '../lib/paths.js';
 import '../styles/footer.css';
 import { email as defaultEmail } from '../data/site.ts';
 
@@ -32,7 +33,7 @@ const sections = [
     title: 'El taller',
     links: [
       { label: 'Conoce el taller', href: '#taller' },
-      { label: 'Sobre On Cycles', href: '#oficio' },
+      { label: 'Sobre On Cycles', href: withBase('sobre-on-cycles/') },
       { label: 'Tu próxima visita', href: '#tu-visita' },
     ],
   },

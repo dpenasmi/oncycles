@@ -1,5 +1,6 @@
 ---
 import { siteImages } from '../data/images.ts';
+import { withBase } from '../lib/paths.js';
 interface Props {
   image: string;
   workshopHref?: string;
@@ -70,6 +71,9 @@ const { image, workshopHref = '#taller' } = Astro.props;
 
       <a class="oc-about__link" href={workshopHref}>
         Conoce el taller <span aria-hidden="true">↗</span>
+      </a>
+      <a class="oc-about__link" href={withBase('sobre-on-cycles/')}>
+        Sobre On Cycles <span aria-hidden="true">↗</span>
       </a>
     </div>
   </div>
